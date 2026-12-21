@@ -1,0 +1,133 @@
+[restaurant] listening on http://127.0.0.1:61681
+[payment] listening on http://127.0.0.1:61682
+[order] listening on http://127.0.0.1:61685
+[restaurant] 70992d78-c9d4-4ef5-adec-898b94d421c4 PREPARE YES (reserved)
+[payment] 70992d78-c9d4-4ef5-adec-898b94d421c4 PREPARE YES (reserved)
+[order] 70992d78-c9d4-4ef5-adec-898b94d421c4 decided COMMIT
+[order] 70992d78-c9d4-4ef5-adec-898b94d421c4 COMMIT restaurant attempt=1
+[restaurant] 70992d78-c9d4-4ef5-adec-898b94d421c4 COMMIT applied
+[order] 70992d78-c9d4-4ef5-adec-898b94d421c4 COMMIT payment attempt=1
+[payment] 70992d78-c9d4-4ef5-adec-898b94d421c4 COMMIT applied
+[payment] 70992d78-c9d4-4ef5-adec-898b94d421c4 COMMIT ACK failure injected after persistence
+[order] 70992d78-c9d4-4ef5-adec-898b94d421c4 commit payment failed: HTTP 503: {"error":"Injected ACK failure"}
+[order] 70992d78-c9d4-4ef5-adec-898b94d421c4 COMMIT payment attempt=2
+[payment] 70992d78-c9d4-4ef5-adec-898b94d421c4 COMMIT duplicate ACK
+[order] 70992d78-c9d4-4ef5-adec-898b94d421c4 COMMITTED
+PASS T01 successful order: stock=8, balance=7600
+PASS T04 duplicate COMMIT: Payment attempts=2, one charge
+[restaurant] 26f3c1f5-697b-4e0a-9caa-879c82caa108 PREPARE NO (insufficient stock)
+[payment] 26f3c1f5-697b-4e0a-9caa-879c82caa108 PREPARE YES (reserved)
+[order] 26f3c1f5-697b-4e0a-9caa-879c82caa108 decided ABORT
+[order] 26f3c1f5-697b-4e0a-9caa-879c82caa108 ABORT restaurant attempt=1
+[restaurant] 26f3c1f5-697b-4e0a-9caa-879c82caa108 ABORT applied
+[restaurant] 26f3c1f5-697b-4e0a-9caa-879c82caa108 ABORT ACK failure injected after persistence
+[order] 26f3c1f5-697b-4e0a-9caa-879c82caa108 abort restaurant failed: HTTP 503: {"error":"Injected ACK failure"}
+[order] 26f3c1f5-697b-4e0a-9caa-879c82caa108 ABORT payment attempt=1
+[payment] 26f3c1f5-697b-4e0a-9caa-879c82caa108 ABORT applied
+[order] 26f3c1f5-697b-4e0a-9caa-879c82caa108 ABORT restaurant attempt=2
+[restaurant] 26f3c1f5-697b-4e0a-9caa-879c82caa108 ABORT duplicate ACK
+[order] 26f3c1f5-697b-4e0a-9caa-879c82caa108 ABORTED
+PASS T02 out of stock: ABORT retry released payment reservation
+[restaurant] b862b1aa-6423-4e79-805c-f69765658685 PREPARE YES (reserved)
+[payment] b862b1aa-6423-4e79-805c-f69765658685 PREPARE NO (insufficient balance)
+[order] b862b1aa-6423-4e79-805c-f69765658685 decided ABORT
+[order] b862b1aa-6423-4e79-805c-f69765658685 ABORT restaurant attempt=1
+[restaurant] b862b1aa-6423-4e79-805c-f69765658685 ABORT applied
+[order] b862b1aa-6423-4e79-805c-f69765658685 ABORT payment attempt=1
+[payment] b862b1aa-6423-4e79-805c-f69765658685 ABORT applied
+[order] b862b1aa-6423-4e79-805c-f69765658685 ABORTED
+PASS T03 insufficient funds: ABORT released restaurant reservation
+[restaurant] 8b7fa38a-7142-46bb-b12d-43ec5637100c PREPARE YES (reserved)
+[payment] 8b7fa38a-7142-46bb-b12d-43ec5637100c PREPARE YES (reserved)
+[order] 8b7fa38a-7142-46bb-b12d-43ec5637100c decided COMMIT
+[order] 8b7fa38a-7142-46bb-b12d-43ec5637100c COMMIT restaurant attempt=1
+[restaurant] 8b7fa38a-7142-46bb-b12d-43ec5637100c COMMIT applied
+[order] 8b7fa38a-7142-46bb-b12d-43ec5637100c COMMIT payment attempt=1
+[order] 8b7fa38a-7142-46bb-b12d-43ec5637100c commit payment failed: HTTP 503: {"error":"Payment COMMIT temporarily unavailable"}
+PASS T06 Payment failure: COMMIT pending, stock=7, balance=7600, reserved=1200
+[order] listening on http://127.0.0.1:61814
+[order] 8b7fa38a-7142-46bb-b12d-43ec5637100c COMMIT payment attempt=2
+[payment] 8b7fa38a-7142-46bb-b12d-43ec5637100c COMMIT applied
+[order] 8b7fa38a-7142-46bb-b12d-43ec5637100c COMMITTED
+[payment] listening on http://127.0.0.1:61829
+[payment] 8b7fa38a-7142-46bb-b12d-43ec5637100c COMMIT duplicate ACK
+PASS T07 recovery: Order restarted, stock=7, balance=6400, duplicate ACK after reopening Payment
+[restaurant] ca865dc2-4b4c-4645-b494-706c6bc87482 PREPARE YES (reserved)
+[payment] ca865dc2-4b4c-4645-b494-706c6bc87482 PREPARE YES (reserved)
+[order] ca865dc2-4b4c-4645-b494-706c6bc87482 decided COMMIT
+[order] ca865dc2-4b4c-4645-b494-706c6bc87482 COMMIT restaurant attempt=1
+[restaurant] ca865dc2-4b4c-4645-b494-706c6bc87482 COMMIT applied
+[order] ca865dc2-4b4c-4645-b494-706c6bc87482 COMMIT payment attempt=1
+[payment] ca865dc2-4b4c-4645-b494-706c6bc87482 COMMIT applied
+[order] ca865dc2-4b4c-4645-b494-706c6bc87482 COMMITTED
+PASS T05 second normal order: risotto stock=5, balance=4800, one attempt each
+[restaurant] 3d5f32bb-96ff-499f-9c84-bcf85b697cc1 PREPARE YES (reserved)
+[payment] 3d5f32bb-96ff-499f-9c84-bcf85b697cc1 PREPARE YES (reserved)
+[order] 3d5f32bb-96ff-499f-9c84-bcf85b697cc1 decided COMMIT
+[order] 3d5f32bb-96ff-499f-9c84-bcf85b697cc1 COMMIT restaurant attempt=1
+[restaurant] 3d5f32bb-96ff-499f-9c84-bcf85b697cc1 COMMIT applied
+[order] 3d5f32bb-96ff-499f-9c84-bcf85b697cc1 COMMIT payment attempt=1
+[payment] COMMIT handler waiting 800 ms
+[payment] 3d5f32bb-96ff-499f-9c84-bcf85b697cc1 COMMIT applied
+[order] 3d5f32bb-96ff-499f-9c84-bcf85b697cc1 COMMITTED
+PASS T08 delayed COMMIT: 2007 ms end to end, one attempt each, stock=6, balance=3600
+[restaurant] c499406a-6971-449b-876d-e62eeee1d904 PREPARE YES (reserved)
+[payment] c499406a-6971-449b-876d-e62eeee1d904 PREPARE YES (reserved)
+[order] c499406a-6971-449b-876d-e62eeee1d904 decided COMMIT
+[order] c499406a-6971-449b-876d-e62eeee1d904 COMMIT restaurant attempt=1
+[restaurant] c499406a-6971-449b-876d-e62eeee1d904 COMMIT applied
+[order] c499406a-6971-449b-876d-e62eeee1d904 COMMIT payment attempt=1
+[payment] c499406a-6971-449b-876d-e62eeee1d904 COMMIT applied
+[order] c499406a-6971-449b-876d-e62eeee1d904 COMMITTED
+PASS T09 normal pizza order: stock=5, balance=2400, one attempt each
+[restaurant] 16c46a33-e504-4646-a670-b955364ec1fe PREPARE YES (reserved)
+[restaurant] bba9be39-c917-40f1-ac4d-cd2c601da152 PREPARE YES (reserved)
+[restaurant] 4faa4a38-4c7d-4d36-b6b7-ca0c5608ee05 PREPARE YES (reserved)
+[restaurant] 3ec6ea6d-30db-46ac-ba93-f82af1817a80 PREPARE YES (reserved)
+[restaurant] 4c6427a7-216b-495b-a58c-56d8c9332096 PREPARE YES (reserved)
+[restaurant] 90cd2627-d345-4593-aa7d-f3e83fd158f1 PREPARE NO (insufficient stock)
+[payment] 16c46a33-e504-4646-a670-b955364ec1fe PREPARE YES (reserved)
+[payment] 4faa4a38-4c7d-4d36-b6b7-ca0c5608ee05 PREPARE YES (reserved)
+[payment] bba9be39-c917-40f1-ac4d-cd2c601da152 PREPARE YES (reserved)
+[payment] 3ec6ea6d-30db-46ac-ba93-f82af1817a80 PREPARE YES (reserved)
+[order] 16c46a33-e504-4646-a670-b955364ec1fe decided COMMIT
+[payment] 90cd2627-d345-4593-aa7d-f3e83fd158f1 PREPARE YES (reserved)
+[payment] 4c6427a7-216b-495b-a58c-56d8c9332096 PREPARE YES (reserved)
+[order] bba9be39-c917-40f1-ac4d-cd2c601da152 decided COMMIT
+[order] 4faa4a38-4c7d-4d36-b6b7-ca0c5608ee05 decided COMMIT
+[order] 4c6427a7-216b-495b-a58c-56d8c9332096 decided COMMIT
+[order] 3ec6ea6d-30db-46ac-ba93-f82af1817a80 decided COMMIT
+[order] 90cd2627-d345-4593-aa7d-f3e83fd158f1 decided ABORT
+[order] 16c46a33-e504-4646-a670-b955364ec1fe COMMIT restaurant attempt=1
+[restaurant] 16c46a33-e504-4646-a670-b955364ec1fe COMMIT applied
+[order] 16c46a33-e504-4646-a670-b955364ec1fe COMMIT payment attempt=1
+[payment] 16c46a33-e504-4646-a670-b955364ec1fe COMMIT applied
+[order] 16c46a33-e504-4646-a670-b955364ec1fe COMMITTED
+[order] 3ec6ea6d-30db-46ac-ba93-f82af1817a80 COMMIT restaurant attempt=1
+[restaurant] 3ec6ea6d-30db-46ac-ba93-f82af1817a80 COMMIT applied
+[order] 3ec6ea6d-30db-46ac-ba93-f82af1817a80 COMMIT payment attempt=1
+[payment] 3ec6ea6d-30db-46ac-ba93-f82af1817a80 COMMIT applied
+[order] 3ec6ea6d-30db-46ac-ba93-f82af1817a80 COMMITTED
+[order] 4c6427a7-216b-495b-a58c-56d8c9332096 COMMIT restaurant attempt=1
+[restaurant] 4c6427a7-216b-495b-a58c-56d8c9332096 COMMIT applied
+[order] 4c6427a7-216b-495b-a58c-56d8c9332096 COMMIT payment attempt=1
+[payment] 4c6427a7-216b-495b-a58c-56d8c9332096 COMMIT applied
+[order] 4c6427a7-216b-495b-a58c-56d8c9332096 COMMITTED
+[order] 4faa4a38-4c7d-4d36-b6b7-ca0c5608ee05 COMMIT restaurant attempt=1
+[restaurant] 4faa4a38-4c7d-4d36-b6b7-ca0c5608ee05 COMMIT applied
+[order] 4faa4a38-4c7d-4d36-b6b7-ca0c5608ee05 COMMIT payment attempt=1
+[payment] 4faa4a38-4c7d-4d36-b6b7-ca0c5608ee05 COMMIT applied
+[order] 4faa4a38-4c7d-4d36-b6b7-ca0c5608ee05 COMMITTED
+[order] 90cd2627-d345-4593-aa7d-f3e83fd158f1 ABORT restaurant attempt=1
+[restaurant] 90cd2627-d345-4593-aa7d-f3e83fd158f1 ABORT applied
+[order] 90cd2627-d345-4593-aa7d-f3e83fd158f1 ABORT payment attempt=1
+[payment] 90cd2627-d345-4593-aa7d-f3e83fd158f1 ABORT applied
+[order] 90cd2627-d345-4593-aa7d-f3e83fd158f1 ABORTED
+[order] bba9be39-c917-40f1-ac4d-cd2c601da152 COMMIT restaurant attempt=1
+[restaurant] bba9be39-c917-40f1-ac4d-cd2c601da152 COMMIT applied
+[order] bba9be39-c917-40f1-ac4d-cd2c601da152 COMMIT payment attempt=1
+[payment] bba9be39-c917-40f1-ac4d-cd2c601da152 COMMIT applied
+[order] bba9be39-c917-40f1-ac4d-cd2c601da152 COMMITTED
+PASS T11 six concurrent orders: five COMMIT, one ABORT, stock=0, balance=14000
+All scenarios passed.
+PASS T12 migrated all six tables and preserved 4 orders. Replayed migrated COMMIT 985c85e6-4ef9-4db6-bf91-55d00a9e4057 on both services, stock=8, balance=6000.

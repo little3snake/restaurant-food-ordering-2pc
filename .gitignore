@@ -1,0 +1,8 @@
+target/
+.manual-demo/
+data/
+__pycache__/
+team_tasks.md
+python_reference/
+slides/Restaurant-Defence-Illustrated.pptx
+slides/~$*.pptx

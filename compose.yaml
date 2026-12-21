@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: restaurant_lab
+      POSTGRES_USER: restaurant_lab
+      POSTGRES_PASSWORD: restaurant_lab
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - restaurant_db:/var/lib/postgresql/data
+volumes:
+  restaurant_db:
